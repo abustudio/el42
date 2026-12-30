@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>蜂鸟偷色 · EL42</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#ffedbd;--gold:#f4bb56;--ink:#0F3A33;--red:#D93A2B;--celeste:#2E7D5B;--iris:#6B3FA0}
+body{margin:0;overflow-x:clip;background:var(--ink);color:var(--paper);font:15px/1.45 'PingFang SC','Microsoft Yahei',sans-serif;text-align:center}
+button{padding:0;font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+button[aria-disabled=true]{cursor:default}
+[hidden]{display:none!important}
+svg{display:block;width:100%;overflow:visible;pointer-events:none}
+#exit{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));height:48px;width:48px;z-index:10;padding:12px;border-radius:50%;background:#0F3A33}
+main{width:min(100%,600px,74vh);width:min(100%,600px,74svh);max-width:100%;margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));gap:clamp(4px,1.6svh,23px);position:relative}
+header{display:grid;justify-items:center;gap:8px}
+#folio{font:italic 600 clamp(17px,2.7svh,25px)/1.4 Georgia,serif;letter-spacing:.045em;color:var(--gold)}
+#folio::before,#folio::after{content:"";display:inline-block;width:31px;height:1px;background:currentColor;vertical-align:middle;margin:0 12px}
+h1{margin:0;font:900 clamp(34px,min(11.7vw,6.8svh),60px)/1.1 'Songti SC','STSong',serif;letter-spacing:.08em;text-indent:.08em;text-shadow:1px 2px var(--ink),2px 3px #d96444}
+#theatre{position:relative;width:93%;isolation:isolate;aspect-ratio:390/319}
+#sky{position:absolute;inset:0;color:var(--gold)}
+#bird,#octo{position:absolute;left:50%;top:21%;width:40%;translate:-50% -50%;transition:left .29s cubic-bezier(.2,.8,.3,1),top .29s ease-out,transform .32s ease-out;pointer-events:none;z-index:4}
+#bird{transform:rotate(-9deg)}
+#bird .feathers{animation:fly .6s ease-in-out infinite alternate;transform-origin:89px 71px}
+#bird .tail{transform-origin:66px 81px;animation:trail 1.8s ease-in-out infinite alternate}
+#bird .chest{fill:var(--accent,var(--red));transition:fill .2s}
+#bird.steal{top:32%;transform:rotate(19deg) scale(.66)}
+#bird.steal.mirror{transform:scaleX(-1) rotate(19deg) scale(.66)}
+#bird.tangled{transform:rotate(-149deg) scale(.73);top:19%}
+#bird.roost{top:54%;left:calc(50% + 13px);transform:rotate(156deg) scale(.52)}
+@keyframes fly{from{transform:rotate(-6deg) scaleY(.86)}to{transform:rotate(6deg) scaleY(1)}}
+@keyframes trail{to{transform:rotate(9deg)}}
+#octo{top:19%;width:40%;z-index:3;animation:lift 1.35s ease-in-out infinite alternate}
+#octo img{position:absolute;width:61%;height:auto;top:20%;left:19.5%;filter:brightness(0) saturate(100%) invert(77%) sepia(57%) saturate(511%) hue-rotate(350deg) brightness(108%)}
+#octo .feathers{animation:fly .6s ease-in-out infinite alternate;transform-origin:63px 55px}
+@keyframes lift{to{transform:translateY(-8%) rotate(-6deg)}}
+#flags{position:absolute;top:46%;width:100%;display:flex;align-items:start;justify-content:center;gap:1.8%}
+.flag{width:29.5%;display:grid;place-items:center;color:var(--tint);position:relative;transform-origin:50% 0;transition:transform .22s ease-out}
+.flag:nth-child(1){--tint:var(--red);rotate:7deg}
+.flag:nth-child(2){--tint:var(--celeste);translate:0 7%}
+.flag:nth-child(3){--tint:var(--iris);rotate:-7deg}
+.folio{width:100%;transition:color .24s ease,transform .22s ease}
+.flag.taken .folio{color:#a5a688}
+.flag.active .folio{color:var(--paper);transform:translateY(-6%) scale(1.04)}
+.flag.active .name{font-weight:900;color:var(--paper)}
+.flag .name{font-size:clamp(13px,min(3.7vw,2svh),18px);font-weight:650;letter-spacing:.14em;color:var(--paper);margin-top:3px}
+.flag .name b{font:italic bold 1.12em Georgia,serif;vertical-align:baseline;margin-right:6px;color:var(--tint)}
+[data-state="input"] .flag:active{transform:scale(.94)}
+#text{display:grid;gap:6px;width:100%;justify-items:center}
+#cue{margin:0;font-weight:700;font-size:clamp(17px,2.6svh,23px);letter-spacing:.035em;line-height:1.3}
+#tip{margin:0;font-size:clamp(13px,2svh,16px);line-height:1.55}
+#track{display:flex;gap:11px;min-height:20px;align-items:center;color:var(--gold)}
+#track b{font-size:13px;font-weight:600;letter-spacing:.09em}
+#track i{display:block;width:10px;height:10px;rotate:45deg;border:1px solid currentColor;transition:background .16s}
+#track i.done{background:currentColor}
+#track i.pulse{background:var(--paper);box-shadow:0 0 0 2px var(--ink),0 0 0 3px var(--paper)}
+#action{height:48px;min-width:170px;font-weight:700;letter-spacing:.1em;background:var(--paper);color:var(--ink);padding:0 25px;position:relative;clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px));transition:transform .15s,background .2s}
+#action:before{content:"";position:absolute;inset:4px;border:1px solid #0F3A3390}
+#action:focus-visible{background:var(--gold)}
+#action:not([aria-disabled=true]):active{transform:scale(.96)}
+#action[aria-disabled=true]{background:#b9cfb3}
+#action:after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;display:inline-block;padding:3px;transform:translateY(-1px) rotate(-45deg);margin-left:12px}
+#action[aria-disabled=true]:after{display:none}
+@media(max-height:680px){main{gap:7px}header{gap:3px}#text{gap:4px}#folio{font-size:15px}#theatre{max-width:58svh}h1{font-size:33px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.flag .folio>path:first-child{stroke:#FFE4A0;stroke-width:1.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.flag:not(.taken):not(.active) .folio>g{fill:#FFEDBD}
+.flag:not(.taken):not(.active) .folio>g>circle[stroke-dasharray]{stroke:#FFE4A0}
+.flag .name b{color:#FFE4A0}
+.flag.taken:not(.active) .folio>path:first-child{stroke:#c3c7aa}
+.flag.active .folio>path:first-child{stroke:#fff9dc}
+#finish-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#return-shop{display:none;height:48px;color:var(--paper);border:1px solid var(--gold);padding:0 17px;font-weight:650;letter-spacing:.06em}
+#game[data-state="won"] #return-shop{display:block}
+#game[data-state="won"] #action{min-width:0;padding:0 19px}
+@media(max-width:320px),(max-height:390px){
+ #finish-actions{gap:8px}
+ #game[data-state="won"] #action,#return-shop{padding-inline:12px;font-size:14px}
+}
+</style>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<g id="plume">
+<path d="M90 70C62 71 27 42 13 8Q36 11 61 35Q55 27 52 7Q78 18 94 59Z" fill="#ffedbd"/>
+<path d="M83 65Q43 51 21 15Q42 23 65 44L74 53Q63 37 58 14Q85 37 83 65" fill="#ff765e"/>
+<path d="M82 61Q54 53 32 26Q60 43 69 50Q62 40 60 32Q78 46 82 61" fill="#f4bb56"/>
+<path d="M87 67Q54 57 29 22M86 65L61 19M75 57L70 39" stroke="#0F3A33" fill="none" stroke-width="1.8"/>
+<path d="M82 70Q44 74 13 43Q38 40 54 48L46 38Q74 49 82 70Z" fill="#62dbc0" stroke="#0F3A33" stroke-width="2"/>
+<path d="M72 66Q38 61 22 48L52 56M65 60L55 51" fill="none" stroke="#0F3A33" stroke-width="2"/>
+</g>
+<g id="star"><path d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="currentColor"/></g>
+<g id="leaf">
+<path d="M0 0Q-14-20 -4-27Q8-24 0 0M5-1Q4-22 18-21Q22-10 5-1M11 1Q28-16 32-5Q32 6 11 1" fill="currentColor"/>
+<path d="M-1-4L-4-19M8-6L15-15M16-1L26-4" stroke="#0F3A33" stroke-width="1.7"/>
+</g>
+</defs></svg>
+<button id="exit" type="button" aria-label="关闭游戏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M4 20L20 4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+<main id="game" data-state="intro">
+<header><div id="folio" lang="es">El Colibrí</div><h1>蜂鸟偷色</h1></header>
+<div id="theatre">
+<svg id="sky" viewBox="0 0 390 319" aria-hidden="true">
+<g opacity=".59" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 134Q195 191 390 134"/><path d="M0 131Q195 190 390 131" stroke-dasharray="2 9"/></g>
+<use href="#leaf" transform="translate(18 123) rotate(-42)" style="color:#62dbc0"/>
+<use href="#leaf" transform="translate(372 123) scale(-1 1) rotate(-42)" style="color:#62dbc0"/>
+<use href="#star" x="77" y="68"/><use href="#star" x="307" y="31"/><use href="#star" x="334" y="83"/>
+<use href="#star" transform="translate(114 24) scale(.56)"/><use href="#star" transform="translate(271 104) scale(.7)"/>
+<path d="M82 111Q70 108 75 102T87 103T82 111M309 69Q295 55 291 68Q295 76 309 69M50 44Q61 34 47 30Q38 37 50 44" fill="#fa8e71"/>
+<g id="rays" stroke="#e7b254" opacity=".44"/>
+</svg>
+<div id="bird" aria-hidden="true">
+<svg viewBox="0 0 180 132">
+<g class="tail">
+<path d="M79 76Q42 73 11 111L53 101L28 125Q57 121 78 87" stroke="#ffedbd" stroke-width="2" fill="#b994f6"/>
+<path d="M20 106L65 86L39 119" fill="none" stroke="#0F3A33" stroke-width="2"/>
+</g>
+<path d="M121 63L179 73L120 69Z" fill="#f4bb56"/>
+<path d="M43 99Q58 81 78 67Q89 45 110 46Q127 45 133 65L121 70Q113 99 78 95L50 104Z" fill="#62dbc0" stroke="#ffedbd" stroke-width="2.3"/>
+<path d="M68 90Q89 91 97 64Q117 51 130 65L120 71Q97 93 68 90" fill="#0F3A33"/>
+<path class="chest" d="M121 70Q106 75 91 73Q89 85 67 94Q115 104 121 70"/>
+<path d="M99 58Q110 46 121 57M104 79L112 76M97 86L106 83M87 91L96 89" fill="none" stroke="#ffedbd" stroke-width="2"/>
+<circle fill="#ffedbd" cx="115" cy="62" r="5"/><circle fill="#0F3A33" cx="116" cy="62" r="3"/>
+<g class="feathers"><use href="#plume"/></g>
+</svg>
+</div>
+<div id="octo" hidden aria-hidden="true">
+<svg viewBox="0 0 180 140"><g class="feathers"><use href="#plume" transform="translate(-6 10) scale(.81)"/></g><g transform="translate(180) scale(-1 1)"><g class="feathers"><use href="#plume" transform="translate(-6 10) scale(.81)"/></g></g></svg>
+<img alt="" src="./octo.png"/>
+</div>
+<div id="flags" role="group" aria-label="依次点旗归还颜色"></div>
+</div>
+<section id="text" aria-live="polite" aria-atomic="true">
+<div id="track"></div>
+<h2 id="cue">看好这只蜂鸟</h2>
+<p id="tip">记住它飞过的顺序，再点旗还颜色。</p>
+</section>
+<div id="finish-actions"><button id="action" autofocus>放飞蜂鸟</button><button type="button" id="return-shop">回到现场</button></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), game=$('game'), bird=$('bird'), action=$('action'), octo=$('octo');
+const names=['太阳','花朵','月亮'], colors=['#D93A2B','#2E7D5B','#6B3FA0'];
+const times=(n,paint)=>Array.from({length:n},(_,i)=>paint(i)).join('');
+$('rays').innerHTML=times(31,i=>'<path transform="translate(195 78) rotate('+(i*6-90)+')" d="M0 -60v-'+(i%2?7:14)+'"/>');
+const icons=[
+times(12,i=>'<path transform="rotate('+i*30+')" d="M-3 -19L0 -32L3 -19Z"/>')+'<circle r="16"/><path fill="none" stroke="currentColor" stroke-width="2" d="M-10-4h5M5-4h5M-7 5Q0 12 7 5"/>',
+times(8,i=>'<ellipse transform="rotate('+45*i+')" cy="-20" rx="6" ry="11"/>')+'<circle r="8"/>',
+'<path d="M10 -29A30 30 0 1 0 29 12Q-10 23 10 -29"/><path d="M16-20L19-12L27-10L19-7L16 1L13-7L5-10L13-12Z"/>'
+];
+$('flags').innerHTML=times(3,k=>`<button class="flag" id="flag${k+1}" aria-label="${k+1} ${names[k]}" aria-keyshortcuts="${k+1}" aria-disabled="true">
+<svg class="folio" viewBox="0 0 114 122" aria-hidden="true">
+<path fill="currentColor" d="M1 0H113V92Q111 106 98 100Q94 116 80 108Q67 126 57 115Q47 126 34 108Q20 116 16 100Q3 106 1 92Z"/>
+<g fill="#0F3A33">
+${times(12,i=>'<path transform="translate('+(7.5+i*9)+' 10)" d="M0-4L3 0L0 4L-3 0Z"/>')}
+${times(2,i=>'<g transform="translate('+(114*i)+' 0) scale('+(i?-1:1)+' 1)"><path d="M6 20Q38 9 39 18Q35 25 20 21Q28 31 22 35Q15 37 12 25Q16 47 7 45ZM6 84Q15 61 19 75Q20 81 13 86Q30 77 29 88Q26 94 10 92Z"/><circle cx="10" cy="58" r="4"/><circle cx="23" cy="101" r="3"/><path d="M33 99Q23 82 43 89L50 103Z"/></g>')}
+<path d="M57 90L64 99L57 111L50 99Z"/>
+<circle cx="57" cy="53" r="35" stroke="#0F3A33" stroke-width="2.5" fill="none" stroke-dasharray="2 4"/>
+<g transform="translate(57 53)">${icons[k]}</g></g>
+</svg><span class="name"><b>${k+1}</b>${names[k]}</span></button>`);
+const flags=Array.from($('flags').children);
+let round=0, pos=0, version=0, seq=[], played=0;
+const beat=600, wait=ms=>new Promise(r=>setTimeout(r,ms));
+function phase(state,title,tip,label){
+ game.dataset.state=state;$('cue').textContent=title;$('tip').textContent=tip;
+ action.textContent=label;action.setAttribute('aria-disabled',String(state==='show'));
+ flags.forEach(f=>f.setAttribute('aria-disabled',String(state!=='input')));
+}
+function track(active=-1){
+ $('track').innerHTML='<b>第 '+(round+1)+' / 3 轮</b>'+times(seq.length,i=>'<i aria-hidden="true" class="'+(i===active?'pulse':i<pos?'done':'')+'"></i>');
+}
+function neutral(){
+ bird.className='';bird.style.left='';bird.style.removeProperty('--accent');
+ flags.forEach(f=>f.classList.remove('taken','active'));
+}
+function start(){
+ pos=0;seq=[[2,0,1],[1,2,0,2],[0,2,1,2,0]][round].map(i=>(i+played)%3);
+ game.dataset.sequence=seq.map(k=>k+1).join('');octo.hidden=true;show();
+}
+async function show(){
+ const token=++version;neutral();pos=0;track();
+ phase('show','盯住它的落点','等它飞完再点旗。','正在偷色');
+ for(let i=0;i<seq.length;i++){
+  await wait(beat);if(token!==version)return;
+  const k=seq[i];track(i);
+  flags.forEach((f,j)=>f.classList.toggle('active',k===j));
+  bird.className=k===2?'steal mirror':'steal';
+  bird.style.left=[12,44,88][k]+'%';bird.style.setProperty('--accent',colors[k]);
+  $('cue').textContent=(i+1)+'  ·  '+names[k];
+  flags[k].classList.add('taken');
+ }
+ await wait(beat);if(token!==version)return;
+ flags.forEach(f=>f.classList.remove('active'));bird.className='';bird.style.left='';
+ phase('input','轮到你还颜色了','按飞过的顺序点旗，也可以按 1、2、3。','再看一次');track();
+}
+function choose(k){
+ if(game.dataset.state!=='input')return;
+ if(seq[pos]!==k){
+  bird.className='tangled';
+  phase('miss','蜂鸟把自己绕晕了','第 '+(pos+1)+' 次，它飞去找了'+names[seq[pos]]+'。','重看这一轮');return;
+ }
+ flags[k].classList.remove('taken');bird.style.setProperty('--accent',colors[k]);
+ if(flags[k].animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  flags[k].animate([{transform:'rotate(0deg)'},{transform:'rotate(-8deg)'},{transform:'rotate(4deg)'},{transform:'rotate(0deg)'}],{duration:380,easing:'ease-out'});
+ pos++;track();
+ if(pos<seq.length){
+  $('cue').textContent=names[k]+'有颜色了  ·  '+pos+' / '+seq.length;
+  $('tip').textContent='下一面是哪一面？';
+  return;
+ }
+ neutral();
+ if(round===2){
+  bird.className='roost';octo.hidden=false;
+  phase('won','糟了，翅膀还错了！','章鱼飞走了，蜂鸟只好倒挂着营业。','再玩一次');
+ }else{
+  phase('next',round?'它准备绕个弯':'颜色都还回来了',round?'最后一轮，记住五次落点。':'下一轮，有一面旗会被偷两次。','下一轮');
+ }
+}
+function advance(){
+ switch(game.dataset.state){
+  case 'intro':start();break;
+  case 'miss':case 'input':show();break;
+  case 'next':round++;start();break;
+  case 'won':round=0;played++;start();break;
+ }
+}
+function leave(){
+ version++;
+ if(parent!==window)parent.postMessage('close-game','*');
+ else location.href='/el42/';
+}
+action.onclick=advance;$('return-shop').onclick=$('exit').onclick=leave;
+flags.forEach((f,i)=>f.onclick=()=>choose(i));
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape')leave();
+ else if(/^[123]$/.test(e.key))choose(Number(e.key)-1);
+});
+seq=[0,1,2];track();
+</script></html>
