@@ -135,4 +135,46 @@
       <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-dance-floor-in-amber.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://abustudio.github.io/el42/stories/</loc>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-ritmo-42-dance-floor.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-dance-floor-in-amber.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-asian-flush-guest-shift-at-el42.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-three-margaritas.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-palm-mural.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-cocktails-on-the-menu.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/el42/en/stories/</loc>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-ritmo-42-dance-floor.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-dance-floor-in-amber.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-asian-flush-guest-shift-at-el42.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-three-margaritas.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-palm-mural.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-cocktails-on-the-menu.jpg</image:loc>
+    </image:image>
+  </url>
 </urlset>

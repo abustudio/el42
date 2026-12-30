@@ -5,3 +5,5 @@ https://abustudio.github.io/el42/photos/
 https://abustudio.github.io/el42/en/photos/
 https://abustudio.github.io/el42/latin-nights/
 https://abustudio.github.io/el42/en/latin-nights/
+https://abustudio.github.io/el42/stories/
+https://abustudio.github.io/el42/en/stories/
