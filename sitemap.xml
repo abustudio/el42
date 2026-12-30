@@ -5,9 +5,15 @@
   </url>
   <url>
     <loc>https://abustudio.github.io/el42/visit/</loc>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-garden-bar-under-the-trees.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://abustudio.github.io/el42/en/</loc>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-garden-bar-under-the-trees.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://abustudio.github.io/el42/photos/</loc>
