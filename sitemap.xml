@@ -1,9 +1,66 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://abustudio.github.io/el42/</loc>
   </url>
   <url>
     <loc>https://abustudio.github.io/el42/visit/</loc>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/el42/en/</loc>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/el42/photos/</loc>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-garden-bar-under-the-trees.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-two-cocktails-at-el42.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-night-at-the-latin-bar.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-ritmo-42-dance-floor.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-three-margaritas.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-before-the-night-cocktail-collection.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-guest-bartender-stirring-cocktails.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-asian-flush-guest-shift-at-el42.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abustudio.github.io/el42/en/photos/</loc>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-garden-bar-under-the-trees.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-two-cocktails-at-el42.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-night-at-the-latin-bar.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-ritmo-42-dance-floor.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-three-margaritas.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-before-the-night-cocktail-collection.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-guest-bartender-stirring-cocktails.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://abustudio.github.io/el42/gallery/chengdu-el42-asian-flush-guest-shift-at-el42.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>
