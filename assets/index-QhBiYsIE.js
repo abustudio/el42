@@ -1377,7 +1377,7 @@ float wash(vec3 axis,vec3 light){
      ${t?`<p>${o[2]}</p><a ${No} class="under" href="https://www.instagram.com/p/${o[4]}/">查看当时的海报 ${p0("forward",16)}</a>`:`<a ${No} class="under" href="https://www.instagram.com/el42chengdu/">@el42chengdu ${p0("forward",16)}</a>`}
     </div>
     <div class="stepper"><button data-act="prev" aria-label="上一张">${p0("left")}</button><button class="solid" data-act="next">下一张 ${p0("right",18)}</button></div>
-   </div></article>`}function $7(){const e="https://uri.amap.com/search?keyword="+encodeURIComponent("EL42 Social Club 水璟唐")+"&city="+encodeURIComponent("成都")+"&view=map";return`<article class="wide visit">
+   </div></article>`}function $7(){const e="https://www.amap.com/place/B0L03LDPJ3";return`<article class="wide visit">
   <section class="picture"><img src="/el42/photos/bar-garden.webp" alt="EL42 花园吧台"/>${Sa}</section>
   <section class="contents">
    ${J1("Visítanos",!0)}
