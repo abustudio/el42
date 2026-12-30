@@ -1,0 +1,16 @@
+EL42 Social Club • the night crew
+Faces are stylized original fictional characters made from CC0 MakeHuman morphology.
+The compact facial topology and 5 local shape-key deltas in faces.bin derive
+from our existing portrait study (src/crowd-prepare.py).
+
+MakeHuman hm08 mesh and shape-key references
+https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj
+https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets
+This asset was explicitly released as CC0 in September 2020.
+Copyright (C) 2020 Data Collection AB, https://www.datacollection.se
+Copyright (C) 2020 Joel Palmius
+Copyright (C) 2020 Jonas Hauquier
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Body, garments, hair, hands, props, pose rig, choreography and facial shading
+were built for this preview. No customer photos or employee scans were used.

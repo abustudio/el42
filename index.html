@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>EL42 Social Club — 成都</title>
+  <meta name="description" content="走进成都 EL42 Latin Social Club，逛花园、听现场、翻看鸡尾酒单。"/>
+  <meta name="theme-color" content="#0b0910"/>
+  <link rel="icon" type="image/png" href="/el42/marks/logo-octopus-transparent.png">
+  <link rel="preload" as="image" href="/el42/marks/logo-compact.png"/>
+  <link rel="preload" as="font" type="font/ttf" href="/el42/fonts/BarlowCondensed-Black.ttf" crossorigin/>
+  <style>
+    @font-face{font-family:'Night Display';font-weight:900;src:url('/el42/fonts/BarlowCondensed-Black.ttf') format('truetype');font-display:swap}
+    html,body{margin:0;color:#fff8ea;background:#0c0a10;overflow:hidden;width:100%;height:100%;font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+    body:not(.lit) #room{visibility:hidden}
+    #room{width:100%;height:100%;position:fixed;inset:0;display:block;touch-action:none;outline:none}
+    #room:focus-visible{outline:2px solid #ffefc8;outline-offset:-3px}
+    #poster,#poster img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+    #offline,noscript{position:absolute;inset:auto 10% 8%;text-align:center;line-height:1.85;text-shadow:0 1px 8px #150311}
+    #offline a{color:inherit}
+  </style>
+  <script type="module" crossorigin src="/el42/assets/index-QhBiYsIE.js"></script>
+  <link rel="modulepreload" crossorigin href="/el42/assets/three-core-jGwMK3xj.js">
+  <link rel="modulepreload" crossorigin href="/el42/assets/three-scene-DaMWWy9V.js">
+  <link rel="modulepreload" crossorigin href="/el42/assets/salon-ChteuyqJ.js">
+  <link rel="modulepreload" crossorigin href="/el42/assets/musicos-BftWU24I.js">
+  <link rel="stylesheet" crossorigin href="/el42/assets/index-CrxXnyDx.css">
+</head>
+<body>
+  <picture id="poster"><source media="(max-aspect-ratio: 9/10)" srcset="/el42/views/phone.webp"/><img alt="" fetchpriority="high" src="/el42/views/street.webp"></picture>
+  <script>
+    // Match the first paint to local review links, including the gallery wall.
+    {
+      const view = new URLSearchParams(location.search).get('view')
+      if (['hall','fountain','garden','quiet','dj','bar','dance','mural','pulpo','estampas'].includes(view)) {
+        document.querySelector('#poster source').srcset='/el42/views/'+view+'-phone.webp'
+        document.querySelector('#poster img').src='/el42/views/'+view+'.webp'
+      }
+    }
+  </script>
+  <canvas id="room" tabindex="0" aria-label="EL42 三维漫游。拖动转向，按方向键移动，轻点地面行走。"></canvas>
+  <div id="front"></div>
+  <div id="offline" hidden>当前浏览器暂时无法显示 3D 场景。<br><a href="/el42/">重新进入</a>　<a href="/el42/?lite=1">轻量浏览</a></div>
+  <noscript>EL42 · 成都市锦江区水璟唐 3 栋 1 层 3 号。开启 JavaScript 后即可漫游。</noscript>
+</body>
+</html>
